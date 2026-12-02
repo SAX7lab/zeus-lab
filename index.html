@@ -8,13 +8,19 @@
 <meta name="theme-color" content="#090d0b">
 <meta property="og:title" content="ZEUS lab – Moderne Websites für Unternehmen">
 <meta property="og:description" content="Design, Entwicklung und Performance aus einer Hand.">
-<meta property="og:image" content="assets/zeus-icon-512.png">
-<link rel="icon" href="assets/zeus-icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sax7lab.github.io/zeus-lab/">
+<meta property="og:image" content="https://sax7lab.github.io/zeus-lab/assets/zeus-icon-512.png">
+<link rel="canonical" href="https://sax7lab.github.io/zeus-lab/">
+<link rel="icon" type="image/png" href="assets/zeus-icon-512.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Schriften lokal (DSGVO) – Geist, SIL Open Font License, siehe assets/fonts/OFL.txt */
+  @font-face{font-family:Geist;font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/geist-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:Geist;font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/geist-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Geist Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/geist-mono-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"Geist Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/geist-mono-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   :root{
     color-scheme:dark;
     --bg:#090d0b;
@@ -38,7 +44,7 @@
   }
   *,*::before,*::after{box-sizing:border-box}
   html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--bg)}
-  body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;isolation:isolate}
   img,svg{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit}
@@ -130,7 +136,7 @@
   .s-nav b{font:600 13px/1 var(--sans);letter-spacing:.14em;color:var(--text);margin-right:auto}
   .s-nav em{font-style:normal;padding:7px 12px;border-radius:999px;background:var(--text);color:#0b100d;font-weight:500}
   .s-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;margin-top:44px;position:relative}
-  .s-hero h4{font-size:clamp(22px,3vw,38px);letter-spacing:-.045em;line-height:1.02}
+  .s-hero .s-h{font-size:clamp(22px,3vw,38px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
   .s-hero p{font-size:13px;color:var(--muted);margin:14px 0 18px;max-width:34ch}
   .s-btns{display:flex;gap:8px}
   .s-btns span{font-size:12px;padding:8px 13px;border-radius:999px;background:var(--olive);color:#0b100d;font-weight:500}
@@ -258,10 +264,13 @@
   .lt-val label{font-size:15px;color:var(--muted)}
   .lt-val output{font-size:44px;font-weight:600;letter-spacing:-.05em;line-height:1}
   .lt-val output span{font-size:20px;color:var(--muted);margin-left:2px}
-  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;outline:none;margin:0;background:linear-gradient(90deg,var(--olive) var(--p,11%),rgba(255,255,255,.08) var(--p,11%))}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;outline:none;margin:0;background:linear-gradient(90deg,var(--olive) calc(13px + (100% - 26px) * var(--f,.1111)),rgba(255,255,255,.08) calc(13px + (100% - 26px) * var(--f,.1111)))}
+  input[type=range]::-moz-range-track{background:transparent}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--text);border:0;box-shadow:0 0 0 6px rgba(180,196,124,.22),0 4px 12px rgba(0,0,0,.5);cursor:grab}
   input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--text);border:0;box-shadow:0 0 0 6px rgba(180,196,124,.22);cursor:grab}
-  .ticks{display:flex;justify-content:space-between;margin-top:12px;font:400 11.5px/1 var(--mono);color:var(--faint)}
+  .ticks{position:relative;height:12px;margin-top:12px;font:400 11.5px/1 var(--mono);color:var(--faint)}
+  .ticks span{position:absolute;top:0;left:calc(13px + (100% - 26px) * var(--t));transform:translateX(-50%);white-space:nowrap}
+  .ticks span:first-child{transform:translateX(-13px)}.ticks span:last-child{transform:translateX(calc(-100% + 13px))}
   .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
   .kpi{border-radius:16px;border:1px solid var(--border);background:rgba(0,0,0,.2);padding:18px}
   .kpi small{display:block;font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.35}
@@ -359,7 +368,7 @@
   form.card{border-radius:24px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));padding:clamp(22px,3.2vw,34px)}
   .seg{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 22px}
   .seg legend{font-size:13.5px;color:var(--muted);margin-bottom:12px;padding:0}
-  .seg label{cursor:pointer}
+  .seg label{position:relative;cursor:pointer}
   .seg input{position:absolute;opacity:0;pointer-events:none}
   .seg span{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border-2);font-size:14px;color:var(--muted);transition:all .15s}
   .seg input:checked+span{background:var(--text);color:#0b100d;border-color:transparent}
@@ -470,6 +479,7 @@
     .trust{gap:8px 18px}
   }
 </style>
+<noscript><style>.rv{opacity:1;transform:none;filter:none}</style></noscript>
 </head>
 <body>
 
@@ -507,8 +517,8 @@
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
-  <!-- ZEUS-Zeichen: das Σ aus der ZΣVS-Wortmarke -->
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+  <!-- ZEUS-Zeichen: das Σ aus der ZΣVS-Wortmarke -->
   <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 4H6l7 8-7 8h12"/></symbol>
 </svg>
 
@@ -557,14 +567,14 @@
     </div>
 
     <div class="preview-wrap rv d2">
-      <div class="preview" id="preview">
+      <div class="preview" id="preview" aria-hidden="true">
         <div class="preview-inner">
           <div class="pbar"><i></i><i></i><i></i><div class="purl"><svg class="i"><use href="#i-lock"/></svg>ihr-unternehmen.at</div></div>
           <div class="site">
             <div class="s-nav"><b>STUDIO</b><span>Leistungen</span><span>Projekte</span><span>Kontakt</span><em>Anfragen</em></div>
             <div class="s-hero">
               <div>
-                <h4>Ihr Handwerk.<br><span class="grad">Perfekt online.</span></h4>
+                <div class="s-h">Ihr Handwerk.<br><span class="grad">Perfekt online.</span></div>
                 <p>Eine Website, die zeigt, was Sie können – und Kunden direkt zu Ihnen führt.</p>
                 <div class="s-btns"><span>Termin buchen</span><span>Mehr erfahren</span></div>
               </div>
@@ -585,12 +595,12 @@
         <div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="24"/><circle class="val" cx="32" cy="32" r="24" transform="rotate(-90 32 32)"/><text x="32" y="32" text-anchor="middle" dominant-baseline="central">0</text></svg><small>Best Practice</small></div>
         <div class="ring"><svg viewBox="0 0 64 64"><circle class="trk" cx="32" cy="32" r="24"/><circle class="val" cx="32" cy="32" r="24" transform="rotate(-90 32 32)"/><text x="32" y="32" text-anchor="middle" dominant-baseline="central">0</text></svg><small>SEO</small></div>
       </div>
-      <div class="float f-lead">
+      <div class="float f-lead" aria-hidden="true">
         <span class="ava"><svg class="i"><use href="#i-mail"/></svg></span>
         <div><b>Neue Anfrage</b><span>Kontaktformular · gerade eben</span></div>
         <span class="new">NEU</span>
       </div>
-      <div class="float f-speed">
+      <div class="float f-speed" aria-hidden="true">
         <small><svg class="i"><use href="#i-zap"/></svg>Ladezeit (mobil)</small>
         <b>0,8<span>s</span></b>
         <svg class="spark" viewBox="0 0 200 30" preserveAspectRatio="none"><defs><linearGradient id="sp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b4c47c" stop-opacity=".35"/><stop offset="1" stop-color="#b4c47c" stop-opacity="0"/></linearGradient></defs><path d="M0 8 L25 10 L50 9 L75 14 L100 13 L125 19 L150 21 L175 24 L200 25 L200 30 L0 30Z" fill="url(#sp)"/><path d="M0 8 L25 10 L50 9 L75 14 L100 13 L125 19 L150 21 L175 24 L200 25" fill="none" stroke="#b4c47c" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
@@ -735,7 +745,7 @@
       <div class="panel-top"><span>Ladezeit-Simulator</span><span class="live">LIVE</span></div>
       <div class="lt-val"><label for="lt">Ladezeit Ihrer Website</label><output id="ltOut" for="lt">2,0<span>s</span></output></div>
       <input type="range" id="lt" min="1" max="10" step="0.5" value="2" aria-describedby="verdict">
-      <div class="ticks"><span>1 s</span><span>3 s</span><span>5 s</span><span>7 s</span><span>10 s</span></div>
+      <div class="ticks" aria-hidden="true"><span style="--t:0">1 s</span><span style="--t:.2222">3 s</span><span style="--t:.4444">5 s</span><span style="--t:.6667">7 s</span><span style="--t:1">10 s</span></div>
       <div class="kpis">
         <div class="kpi"><small>Höhere Absprung&shy;wahrscheinlichkeit</small><b id="kBounce">+16 %</b><div class="meter"><i id="mBounce"></i></div></div>
         <div class="kpi"><small>Von 100 Besuchern zusätzlich verloren*</small><b id="kLost">≈ 6</b><div class="meter"><i id="mLost"></i></div></div>
@@ -862,7 +872,7 @@
       <details><summary>Was kostet eine Website?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p>Jedes Projekt wird nach dem kostenlosen Erstgespräch zu einem Festpreis angeboten. Sie wissen vorab genau, was Sie bekommen – ohne versteckte Kosten.</p></details>
       <details><summary>Kann ich Inhalte später selbst ändern?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p>Ja, wenn gewünscht. Texte, Bilder und Beiträge lassen sich über ein einfaches Redaktionssystem pflegen. Alternativ übernehmen wir Änderungen im Rahmen von Care.</p></details>
       <details><summary>Lohnt sich ein Relaunch meiner bestehenden Website?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p>Oft ja – vor allem, wenn die Seite langsam ist, am Handy schlecht funktioniert oder kaum Anfragen bringt. Bestehende Inhalte und Bilder werden übernommen, Weiterleitungen sichern Ihr Google-Ranking.</p></details>
-      <details><summary>Kümmert ihr euch um Domain und Hosting?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p>Ja. Auf Wunsch übernehmen wir Domain, Hosting in der EU und SSL-Zertifikat und begleiten den Umzug von Ihrer bestehenden Seite.</p></details>
+      <details><summary>Kümmern Sie sich um Domain und Hosting?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p>Ja. Auf Wunsch übernehmen wir Domain, Hosting in der EU und SSL-Zertifikat und begleiten den Umzug von Ihrer bestehenden Seite.</p></details>
       <details><summary>Ist meine Website DSGVO-konform?<span class="pm"><svg class="i"><use href="#i-plus"/></svg></span></summary><p>Datenschutz wird von Anfang an mitgedacht: datensparsame Technik, keine unnötigen Drittanbieter, Hosting in der EU und eingebundene Rechtstexte. Die Rechtstexte selbst sollten von Ihnen bzw. einer Rechtsberatung geprüft werden.</p></details>
     </div>
   </div>
@@ -962,7 +972,7 @@
 </dialog>
 <dialog id="priv" aria-labelledby="privT">
   <h3 id="privT">Datenschutz</h3>
-  <p style="color:var(--muted)">Die Datenschutzerklärung wird vor dem Livegang ergänzt. Diese Vorschau lädt Schriften von Google Fonts; im Livebetrieb sollten sie lokal eingebunden werden.</p>
+  <p style="color:var(--muted)">Die Datenschutzerklärung wird vor dem Livegang ergänzt. Schriften werden direkt von dieser Website geladen – ohne Google Fonts.</p>
   <form method="dialog"><button class="btn btn-ghost btn-sm">Schließen</button></form>
 </dialog>
 
@@ -1126,7 +1136,7 @@
     'Ja, wenn gewünscht. Texte, Bilder und Beiträge lassen sich über ein einfaches Redaktionssystem pflegen. Alternativ übernehmen wir Änderungen im Rahmen von Care.': 'Yes, if you wish. Text, images and posts can be edited in a simple content management system. Alternatively, we handle changes as part of Care.',
     'Lohnt sich ein Relaunch meiner bestehenden Website?': 'Is relaunching my existing website worth it?',
     'Oft ja – vor allem, wenn die Seite langsam ist, am Handy schlecht funktioniert oder kaum Anfragen bringt. Bestehende Inhalte und Bilder werden übernommen, Weiterleitungen sichern Ihr Google-Ranking.': 'Often, yes – especially if the site is slow, works poorly on phones or brings few enquiries. Existing content and images are carried over, and redirects protect your Google ranking.',
-    'Kümmert ihr euch um Domain und Hosting?': 'Do you take care of domain and hosting?',
+    'Kümmern Sie sich um Domain und Hosting?': 'Do you take care of domain and hosting?',
     'Ja. Auf Wunsch übernehmen wir Domain, Hosting in der EU und SSL-Zertifikat und begleiten den Umzug von Ihrer bestehenden Seite.': 'Yes. On request we handle the domain, EU hosting and SSL certificate and manage the move from your existing site.',
     'Ist meine Website DSGVO-konform?': 'Is my website GDPR compliant?',
     'Datenschutz wird von Anfang an mitgedacht: datensparsame Technik, keine unnötigen Drittanbieter, Hosting in der EU und eingebundene Rechtstexte. Die Rechtstexte selbst sollten von Ihnen bzw. einer Rechtsberatung geprüft werden.': 'Privacy is built in from the start: data-minimal technology, no unnecessary third parties, EU hosting and integrated legal texts. The legal texts themselves should be reviewed by you or a legal adviser.',
@@ -1154,7 +1164,7 @@
     'Gewerbe': 'Trade licence', 'Behörde': 'Authority', 'Kammer': 'Chamber', 'Vorschriften': 'Regulations',
     'Gewerbeordnung (GewO), abrufbar unter': 'Austrian Trade Regulation Act (GewO), available at',
     'Schließen': 'Close',
-    'Die Datenschutzerklärung wird vor dem Livegang ergänzt. Diese Vorschau lädt Schriften von Google Fonts; im Livebetrieb sollten sie lokal eingebunden werden.': 'The privacy policy will be added before going live. This preview loads fonts from Google Fonts; in production they should be self-hosted.',
+    'Die Datenschutzerklärung wird vor dem Livegang ergänzt. Schriften werden direkt von dieser Website geladen – ohne Google Fonts.': 'The privacy policy will be added before going live. Fonts are served directly from this website – no Google Fonts.',
     // Platzhalter aus CONFIG
     'folgt': 'to follow', 'E-Mail folgt': 'Email coming soon', 'Telefon folgt': 'Phone coming soon',
     'Standort folgt': 'Location coming soon', 'Name folgt': 'Name coming soon',
@@ -1279,7 +1289,7 @@
   const upd = () => {
     const x = +lt.value, inc = interp(x), base = 40, extra = Math.min(100 - base, base * inc / 100);
     const cls = x <= 2 ? 'good' : x <= 4 ? 'warn' : 'bad';
-    lt.style.setProperty('--p', ((x - 1) / 9 * 100) + '%');
+    lt.style.setProperty('--f', ((x - 1) / 9).toFixed(4));
     out.innerHTML = (lang === 'en' ? x.toFixed(1) : x.toFixed(1).replace('.', ',')) + '<span>s</span>';
     kB.textContent = '+' + Math.round(inc) + ' %';
     kL.textContent = '≈ ' + Math.round(extra);

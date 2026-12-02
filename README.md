@@ -45,6 +45,7 @@ assets/
   zeus-icon-512.png logo / favicon / social preview
   apple-touch-icon.png
   portrait.jpg      founder photo
+  fonts/            self-hosted Geist & Geist Mono (SIL OFL, see OFL.txt)
 ```
 
 ## Editing
@@ -73,7 +74,7 @@ within a minute or two.
 - [ ] Package prices and complete imprint details
 - [ ] Privacy policy
 - [ ] Contact form backend
-- [ ] Self-hosted fonts (GDPR)
+- [x] Self-hosted fonts (GDPR)
 
 ## License
 
